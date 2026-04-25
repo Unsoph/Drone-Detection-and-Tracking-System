@@ -1,0 +1,23 @@
+# bytetrack_drone.yaml — ByteTrack config tuned for drone tracking
+# Drones: small, fast, erratic movement, often low-confidence detections
+# Key changes vs default: lower thresholds, longer buffer, higher match_thresh
+
+tracker_type: bytetrack
+
+# Detection thresholds for track initialization
+# Default track_high_thresh is 0.5 — too high for small distant drones
+track_high_thresh: 0.25       # Low-conf drone detections should start tracks
+track_low_thresh: 0.05        # Second association uses very low conf (catch faint drones)
+new_track_thresh: 0.30        # New track creation threshold — slightly above high_thresh
+
+# Track buffer: frames to keep a lost track alive before deletion
+# At 30fps, 60 frames = 2 second buffer for drones temporarily occluded
+track_buffer: 60
+
+# IoU matching threshold — higher = stricter matching
+# Drones move fast between frames, so they may have low IoU frame-to-frame
+# 0.85 is high — but we want this because false associations are worse than lost tracks
+match_thresh: 0.85
+
+# Fuse detection confidence into matching cost (helps when drones are visually similar)
+fuse_score: True

@@ -1,0 +1,32 @@
+# botsort_drone.yaml — BoTSORT config tuned for drone tracking
+# BoTSORT adds CNN-based Re-ID features on top of ByteTrack's IoU matching
+# Better than ByteTrack when multiple visually similar drones cross paths
+
+tracker_type: botsort
+
+# Detection thresholds (same as ByteTrack drone config)
+track_high_thresh: 0.25
+track_low_thresh: 0.05
+new_track_thresh: 0.30
+
+# Track persistence buffer (2s at 30fps)
+track_buffer: 60
+
+# IoU matching threshold
+match_thresh: 0.85
+
+# Fuse detection confidence with IoU cost
+fuse_score: True
+
+# --- BoTSORT-specific: Re-ID appearance features ---
+# proximity_thresh: spatial gating threshold (higher = allow farther matches)
+proximity_thresh: 0.5
+
+# appearance_thresh: cosine similarity threshold for Re-ID matching
+# Lower = stricter appearance matching (fewer false Re-ID associations)
+appearance_thresh: 0.25
+
+# GMC (Global Motion Compensation) — compensate for camera movement
+# Options: sparseOptFlow, orb, ecc, none
+# Use sparseOptFlow for drone videos (camera may shake/pan)
+gmc_method: sparseOptFlow

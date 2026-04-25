@@ -1,0 +1,19 @@
+# drone_data.yaml — Dataset configuration for drone detection
+# Update the 'path' to your actual dataset root directory on your Mac
+# Expected structure:
+#   path/
+#     train/images/  train/labels/
+#     valid/images/  valid/labels/
+#     test/images/   test/labels/
+
+path: /Users/shreyassharma/Work/drone_system_final/dataset
+train: train/images
+val: valid/images
+test: test/images
+
+# Single class: drone
+names:
+  0: drone
+
+# Number of classes
+nc: 1

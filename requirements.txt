@@ -1,0 +1,23 @@
+# Drone Detection & Tracking System — Dependencies
+# Install: pip install -r requirements.txt
+
+# Core
+ultralytics>=8.0.0
+torch>=2.1.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# Tracking metrics
+motmetrics>=1.4.0
+
+# Visualization & utilities
+matplotlib>=3.7.0
+tqdm>=4.65.0
+PyYAML>=6.0
+
+# Model export (optional)
+onnxruntime>=1.16.0          # For ONNX inference
+# coremltools>=7.0           # For CoreML export (uncomment on macOS)
+
+# Re-ID features (optional, for BoTSORT appearance matching)
+# torchreid>=0.2.5           # Uncomment if using custom Re-ID backbone
